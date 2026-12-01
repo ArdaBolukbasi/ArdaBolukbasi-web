@@ -2,8 +2,7 @@
 
 ![Project Banner](https://img.shields.io/badge/Status-Live-success?style=for-the-badge) ![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript) ![Firebase](https://img.shields.io/badge/Firebase-Verified-orange?style=for-the-badge&logo=firebase) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)
 
-> **A high-performance, dark-themed developer portfolio built with modern web technologies.**
-> Featuring a dynamic real-time admin panel, bilingual support, and premium UI animations.
+> A bilingual developer portfolio built with Next.js and Firebase. The home page features Crow, a link auditing and visual evidence platform.
 
 [**🌐 Visit Live Site**](https://ardabolukbasi-web.pages.dev)
 
@@ -11,14 +10,12 @@
 
 ## ✨ Features
 
-### 🎨 Premium UI/UX
-- **Modern Dark Theme:** Sleek, contrast-rich design using `zinc` and `neutral` tones.
-- **Glassmorphism:** Subtle translucency and blur effects for a polished look.
-- **Micro-Animations:** Smooth transitions, hover effects, and skeleton loaders (`shimmer` effects) for perceived performance.
-- **Responsive Design:** Flawless experience across mobile, tablet (`md` -> `lg` fixes), and desktop.
+### 🎨 Portfolio designs
+
+Workbench is the home page. Its desktop includes the interactive profile card and opens the single-page Bölükbaşı Gazetesi in an app window. The demo index at `/tasarimlar` links to each standalone design.
 
 ### ⚡ Technical Excellence
-- **Next.js 14 App Router:** Leveraging React Server Components and optimized routing.
+- **Next.js 16 App Router:** Prerendered portfolio pages and static export.
 - **Firebase Backend:** Real-time data syncing for Projects, Blogs, and Certificates via `Firestore`.
 - **Admin Dashboard:** Secure (`/admin`) panel to fully manage content without code changes:
   - **Projects:** Add, edit, delete, and **reorder** (Drag & Drop / Arrows) projects.
@@ -33,7 +30,7 @@
 
 | Category | Technologies |
 |----------|--------------|
-| **Framework** | Next.js 14 (React) |
+| **Framework** | Next.js 16 (React) |
 | **Language** | TypeScript |
 | **Styling** | TailwindCSS, Framer Motion, Lucide Icons |
 | **Backend** | Firebase (Firestore, Auth, Storage) |
@@ -62,8 +59,19 @@ Open [http://localhost:3000](http://localhost:3000) to view the project.
 
 ## 🛡️ Admin Panel
 
-Access the admin panel at `/admin`.
-> **Note:** Protected by a secure password. Configure your credentials in `lib/firebase.ts` or environment variables.
+Open `/admin` to manage the profile, links, contact copy, projects, certificates, writing, videos and both CVs. In development on localhost, **Yerel önizlemeyi düzenle** saves an editable preview in the current browser.
+
+For live editing, enable Firebase Authentication's email/password sign-in and create the owner's account. The username `arda` maps to `arda@ardabolukbasi.com` by default. To use a different email, set `NEXT_PUBLIC_PORTFOLIO_ADMIN_EMAIL` before building. Grant the intended account the `portfolioAdmin: true` custom claim using the Firebase Admin SDK from a trusted environment. Publish the Firestore rules and sign in again after changing claims.
+
+### Project videos
+
+In **Videolar** in the admin panel, add a direct MP4 URL or a path such as `/videos/crow.mp4`. The panel stores the title, cover and URL in Firestore.
+
+To host the video with the site, copy the MP4 into `public/videos` and rebuild before publishing. The Workbench also lists these bundled files automatically. Use `crow.mp4` for Crow's default title and cover image.
+
+### Firebase Hosting
+
+Run `npm run build` and deploy the static export with `firebase deploy --project ardabolukbasicom --only hosting`. The Hosting configuration serves `out`. Live Firestore rules are published separately.
 
 ---
 

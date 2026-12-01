@@ -1,0 +1,19 @@
+.desk-icons [data-app="videos"] > span { background:linear-gradient(152deg,#e3e1f3,#b4b5d7); color:#3f3c65; }
+.desk-videos-empty {
+    min-height:170px;
+    display:grid;
+    place-content:center;
+    justify-items:center;
+    gap:9px;
+    border:1px dashed var(--line);
+    border-radius:8px;
+    color:var(--muted);
+}
+.desk-videos-empty svg { color:var(--accent); }
+.desk-video-library, .desk-video-stage { display:grid; gap:10px; min-width:0; }
+.desk-video-stage h2 { font:650 clamp(1.2rem, 4cqi, 1.75rem)/1.2 var(--serif); overflow-wrap:anywhere; }
+.desk-video-stage video { display:block; width:100%; aspect-ratio:16 / 9; max-height:62dvh; object-fit:contain; border-radius:7px; background:#152520; }
+.desk-video-list { list-style:none; display:grid; gap:6px; max-height:170px; overflow:auto; padding:2px; }
+.desk-video-list button { display:flex; align-items:center; gap:8px; width:100%; min-height:40px; padding:6px 9px; border:1px solid var(--line); border-radius:6px; text-align:start; overflow-wrap:anywhere; }
+.desk-video-list button svg { flex:none; color:var(--accent); }
+.desk-video-list button[aria-pressed="true"], .desk-video-list button:hover { background:#dfe9db; }

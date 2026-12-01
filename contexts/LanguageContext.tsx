@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 type Language = "tr" | "en";
 
@@ -180,6 +180,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
     const [language, setLanguage] = useState<Language>("en");
+
+    useEffect(() => {
+        document.documentElement.lang = language;
+    }, [language]);
 
     const t = (key: string): string => {
         return translations[language][key] || key;

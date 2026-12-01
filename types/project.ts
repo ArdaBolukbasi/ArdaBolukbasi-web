@@ -14,6 +14,7 @@ export interface Project {
     technologies: string[];
     featured?: boolean;
     order?: number;
+    caseStudy?: "crow";
 }
 
 export const initialProjects: Project[] = projectsData as Project[];
