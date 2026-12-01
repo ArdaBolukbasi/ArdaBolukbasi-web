@@ -1,89 +1,56 @@
-# 🚀 Arda Bölükbaşı | Premium Portfolio
+# Arda Bölükbaşı · Portfolio
 
-![Project Banner](https://img.shields.io/badge/Status-Live-success?style=for-the-badge) ![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js) ![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=for-the-badge&logo=typescript) ![Firebase](https://img.shields.io/badge/Firebase-Verified-orange?style=for-the-badge&logo=firebase) ![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css)
+[Live portfolio](https://ardabolukbasi.com/) · [Design demos](https://ardabolukbasi.com/tasarimlar) · [GitHub profile](https://github.com/ArdaBolukbasi)
 
-> A bilingual developer portfolio built with Next.js and Firebase. The home page features Crow, a link auditing and visual evidence platform.
+A bilingual software development portfolio built around an interactive desktop. Open project write-ups, read the newspaper, browse certificates and videos, or preview the Turkish and English résumés inside Workbench. On mobile, the same portfolio uses a phone-style home screen.
 
-[**🌐 Visit Live Site**](https://ardabolukbasi-web.pages.dev)
+## Workbench
 
----
+- Move, resize, minimize, and reopen windows from the desktop taskbar. Use the command palette to jump to a section.
+- Browse the Crow link-auditing case study, project galleries, certificates, and demo videos. Open the résumé in the desktop or the mobile viewer.
+- Flip the hanging profile card to find contact links and a scannable QR code. The home screen also shows Istanbul time and current weather.
+- Play the mini-games, including the eight-level Slingshot Lab, or interact with the desktop cat.
 
-## ✨ Features
+## Design demos
 
-### 🎨 Portfolio designs
+| Design | What to explore |
+| --- | --- |
+| [Workbench](https://ardabolukbasi.com/tasarimlar/console) | Interactive desktop and mobile home screen |
+| [Bölükbaşı Gazetesi](https://ardabolukbasi.com/tasarimlar/editorial) | Single-page newspaper with project stories |
+| [Switchboard](https://ardabolukbasi.com/tasarimlar/blueprint) | Project map and detail inspector |
+| [Contact Sheet](https://ardabolukbasi.com/tasarimlar/studio) | Full-width project image exhibition |
+| [Offset](https://ardabolukbasi.com/tasarimlar/offset) | Scroll-driven project stories and a hanging ID card |
 
-Workbench is the home page. Its desktop includes the interactive profile card and opens the single-page Bölükbaşı Gazetesi in an app window. The demo index at `/tasarimlar` links to each standalone design.
+## Local development
 
-### ⚡ Technical Excellence
-- **Next.js 16 App Router:** Prerendered portfolio pages and static export.
-- **Firebase Backend:** Real-time data syncing for Projects, Blogs, and Certificates via `Firestore`.
-- **Admin Dashboard:** Secure (`/admin`) panel to fully manage content without code changes:
-  - **Projects:** Add, edit, delete, and **reorder** (Drag & Drop / Arrows) projects.
-  - **Blogs & Certificates:** Full CRUD + Sorting support.
-  - **CV Management:** Upload and update CV PDFs directly from the browser.
-- **Bilingual System:** Roboust `LanguageContext` for instant Turkish/English switching.
-- **SEO Optimized:** Dynamic metadata, OpenGraph tags, and Google Search Console verification (`1PHJhKQ...`).
-
----
-
-## 🛠️ Tech Stack
-
-| Category | Technologies |
-|----------|--------------|
-| **Framework** | Next.js 16 (React) |
-| **Language** | TypeScript |
-| **Styling** | TailwindCSS, Framer Motion, Lucide Icons |
-| **Backend** | Firebase (Firestore, Auth, Storage) |
-| **Deployment** | Cloudflare Pages / Vercel |
-
----
-
-## 🚀 Getting Started
-
-Clone the repository and install dependencies to run locally:
+The site uses Next.js 16 App Router, TypeScript, Tailwind CSS, Framer Motion, and Lucide. Firebase Authentication and Firestore handle live content management, and Firebase Hosting serves the static export.
 
 ```bash
-# Clone the repo
 git clone https://github.com/ArdaBolukbasi/ArdaBolukbasi-web.git
-
-# Install packages
-npm install
-
-# Run development server
+cd ArdaBolukbasi-web
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the project.
+Open [localhost:3000](http://localhost:3000). Run `npm run build` to generate the static site in `out/`.
 
----
+## Content management
 
-## 🛡️ Admin Panel
+The `/admin` panel manages the profile, contact copy, projects, certificates, articles, videos, and both résumés. On localhost, **Yerel önizlemeyi düzenle** saves a local preview in the browser.
 
-Open `/admin` to manage the profile, links, contact copy, projects, certificates, writing, videos and both CVs. In development on localhost, **Yerel önizlemeyi düzenle** saves an editable preview in the current browser.
+Live editing uses Firebase email/password authentication and Firestore rules that require the `portfolioAdmin` custom claim. Set `NEXT_PUBLIC_PORTFOLIO_ADMIN_EMAIL` before building if the owner account uses a different email. Grant the claim through the Firebase Admin SDK from a trusted environment and sign in again to refresh the account token.
 
-For live editing, enable Firebase Authentication's email/password sign-in and create the owner's account. The username `arda` maps to `arda@ardabolukbasi.com` by default. To use a different email, set `NEXT_PUBLIC_PORTFOLIO_ADMIN_EMAIL` before building. Grant the intended account the `portfolioAdmin: true` custom claim using the Firebase Admin SDK from a trusted environment. Publish the Firestore rules and sign in again after changing claims.
+Add a direct MP4 URL in the video editor, or bundle a video in `public/videos/` and rebuild. The video app automatically lists bundled MP4 files.
 
-### Project videos
+## Deployment
 
-In **Videolar** in the admin panel, add a direct MP4 URL or a path such as `/videos/crow.mp4`. The panel stores the title, cover and URL in Firestore.
+```bash
+npm run build
+firebase deploy --project ardabolukbasicom --only hosting
+```
 
-To host the video with the site, copy the MP4 into `public/videos` and rebuild before publishing. The Workbench also lists these bundled files automatically. Use `crow.mp4` for Crow's default title and cover image.
+The Hosting configuration publishes `out/`. Firestore rules are deployed separately when they change.
 
-### Firebase Hosting
+## Contact
 
-Run `npm run build` and deploy the static export with `firebase deploy --project ardabolukbasicom --only hosting`. The Hosting configuration serves `out`. Live Firestore rules are published separately.
-
----
-
-## 📬 Contact
-
-**Arda Bölükbaşı**  
-Software Developer - Istanbul, TR  
-
-[LinkedIn](https://linkedin.com/in/ardabolukbasi) • [GitHub](https://github.com/ArdaBolukbasi) • [Email](mailto:ardabolukbasi@example.com)
-
----
-
-<p align="center">
-  Built with ❤️ using <strong>Next.js</strong> & <strong>Coffee</strong>.
-</p>
+[LinkedIn](https://www.linkedin.com/in/ardabolukbasi/) · [GitHub](https://github.com/ArdaBolukbasi) · [Email](mailto:info@ardabolukbasi.com)
