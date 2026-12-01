@@ -4,12 +4,31 @@
 
 A bilingual software development portfolio built around an interactive desktop. Open project write-ups, read the newspaper, browse certificates and videos, or preview the Turkish and English résumés inside Workbench. On mobile, the same portfolio uses a phone-style home screen.
 
+[![Workbench desktop with the projects window, profile card, and taskbar](docs/screenshots/workbench-desktop.jpg)](https://ardabolukbasi.com/)
+
 ## Workbench
 
 - Move, resize, minimize, and reopen windows from the desktop taskbar. Use the command palette to jump to a section.
 - Browse the Crow link-auditing case study, project galleries, certificates, and demo videos. Open the résumé in the desktop or the mobile viewer.
 - Flip the hanging profile card to find contact links and a scannable QR code. The home screen also shows Istanbul time and current weather.
 - Play the mini-games, including the eight-level Slingshot Lab, or interact with the desktop cat.
+
+## Screenshots
+
+<table>
+  <tr>
+    <th>Mobile home screen</th>
+    <th>Bölükbaşı Gazetesi</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top">
+      <a href="https://ardabolukbasi.com/"><img src="docs/screenshots/workbench-mobile.jpg" width="210" alt="Phone-style home screen with the profile card, widgets, and app icons" /></a>
+    </td>
+    <td align="center" valign="top">
+      <a href="https://ardabolukbasi.com/tasarimlar/editorial"><img src="docs/screenshots/newspaper.jpg" width="560" alt="Bölükbaşı Gazetesi front page featuring the Crow case study" /></a>
+    </td>
+  </tr>
+</table>
 
 ## Design demos
 
